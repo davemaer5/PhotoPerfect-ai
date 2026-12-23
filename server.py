@@ -4,7 +4,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-IMAGE_MODEL = os.getenv("IMAGE_MODEL", "gpt-image-1.5")
+IMAGE_MODEL = os.getenv("IMAGE_MODEL", "gpt-image-1")
 app = FastAPI(title="PhotoPerfect AI")
 
 @app.post("/api/generate")
