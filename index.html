@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="PhotoPerfect AI — precise and creative photo editing on Android.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/styles.css">
+<title>PhotoPerfect AI</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark">✦</div>
+  <div><strong>PhotoPerfect <span>AI</span></strong><small>PHOTO STUDIO</small></div>
+  <div class="status">BETA</div>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">YOUR PHOTO. YOUR DIRECTION.</p>
+    <h1>Make every detail<br><em>look just right.</em></h1>
+    <p class="sub">Edit from your original photo with Precision or Creative mode.</p>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>01 <span>Choose a photo</span></h2><span class="hint">JPG · PNG · WEBP</span></div>
+    <label class="upload" id="dropzone" for="photoInput">
+      <input id="photoInput" type="file" accept="image/*">
+      <div id="uploadPrompt" class="upload-prompt">
+        <div class="upload-icon">＋</div>
+        <b>Tap to upload a photo</b>
+        <small>Choose from your Android gallery or camera</small>
+      </div>
+      <img id="sourcePreview" alt="Selected original photo" hidden>
+      <div id="photoMeta" class="photo-meta" hidden></div>
+    </label>
+    <button class="text-button" id="removePhoto" hidden>Remove photo</button>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>02 <span>Choose your mode</span></h2></div>
+    <div class="modes">
+      <button class="mode selected" data-mode="precision" aria-pressed="true">
+        <span class="mode-icon">⌖</span><b>Precision</b><small>Change only what you ask. Keep the rest faithful to the original.</small>
+      </button>
+      <button class="mode" data-mode="creative" aria-pressed="false">
+        <span class="mode-icon">✧</span><b>Creative</b><small>Explore a stronger transformation inspired by your photo.</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>03 <span>Describe the edit</span></h2><span class="hint">BE SPECIFIC</span></div>
+    <textarea id="prompt" rows="4" placeholder="Example: Add a few realistic cigarette butts on the steps. Keep the stairs, lighting, camera angle and background unchanged."></textarea>
+    <div class="quick-prompts">
+      <button data-prompt="Make the floor look recently mopped, with subtle realistic wet mop lines. Avoid excessive gloss and preserve the original scene.">Wet-mopped floor</button>
+      <button data-prompt="Change the camera angle slightly while preserving the same objects, layout and realistic lighting.">Camera angle</button>
+      <button data-prompt="Adjust the lighting to a natural, slightly darker daytime look. Preserve all scene details.">Lighting</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>04 <span>Fine-tune</span></h2></div>
+    <div class="setting">
+      <div><b>Editing strength</b><span id="strengthValue">35%</span></div>
+      <input id="strength" type="range" min="5" max="100" value="35">
+      <div class="range-labels"><span>Subtle changes</span><span>More transformation</span></div>
+    </div>
+    <div class="setting">
+      <div><b>Variations</b><span id="variationValue">2 images</span></div>
+      <input id="variations" type="range" min="1" max="4" value="2">
+      <div class="range-labels"><span>1</span><span>4</span></div>
+    </div>
+    <div class="checks">
+      <label><input id="preserve" type="checkbox" checked> Preserve details I didn't ask to change</label>
+      <label><input id="realism" type="checkbox" checked> Prioritize photorealism</label>
+    </div>
+  </section>
+
+  <button id="generate" class="generate" disabled><span>✦</span> Generate images</button>
+  <p class="fineprint">Your photo is sent to the configured image-generation server for editing. Do not upload images you don't have permission to use.</p>
+
+  <section class="results" id="results" hidden>
+    <div class="section-head"><h2>YOUR RESULTS</h2><span class="hint" id="resultCount"></span></div>
+    <div id="resultGrid" class="result-grid"></div>
+  </section>
+  <div id="error" class="error" role="alert" hidden></div>
+  <div id="busy" class="busy" hidden><div class="spinner"></div><b>Creating your images…</b><span>This can take a little while.</span></div>
+</main>
+<footer>PHOTO PERFECT AI <span>·</span> ANDROID PHOTO STUDIO</footer>
+<script src="/app.js"></script>
+</body>
+</html>

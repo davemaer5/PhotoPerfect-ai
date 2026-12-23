@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: photoperfect-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: IMAGE_MODEL
+        value: gpt-image-1.5

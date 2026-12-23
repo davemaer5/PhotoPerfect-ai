@@ -1,0 +1,36 @@
+PHOTOPERFECT AI — ANDROID INSTALLATION
+
+This package is an installable Progressive Web App (PWA), not a signed APK.
+
+A. DEPLOY THE APP
+1. Unzip the package on a computer.
+2. Create an OpenAI API key in your OpenAI developer account.
+3. Deploy this folder to a Docker-capable host (Render is preconfigured via render.yaml),
+   or run it on your own server.
+4. Add OPENAI_API_KEY as a private environment variable in the hosting dashboard.
+   Do NOT paste the key into app.js, index.html, or any public file.
+5. Set IMAGE_MODEL to an image-editing model enabled for your API account.
+6. Deploy and wait for the service health check at /health to return ok=true and configured=true.
+
+B. INSTALL ON YOUR ANDROID PHONE
+1. Open the deployed HTTPS address in Google Chrome on Android.
+2. Tap Chrome's three-dot menu.
+3. Choose "Install app" (or "Add to Home screen", depending on Chrome version).
+4. Confirm. PhotoPerfect AI will appear in your app launcher.
+5. Open it like any other app.
+
+C. FIRST USE
+1. Choose a photo from Gallery or Camera.
+2. Select Precision or Creative.
+3. Describe the changes.
+4. Set strength and number of variations.
+5. Tap Generate images.
+6. Save a result from the generated image card.
+
+IMPORTANT
+- A working OpenAI API key, an enabled image-edit model, billing/usage availability,
+  and a live HTTPS deployment are required for image generation.
+- The API key is stored only on the server, not in the Android browser.
+- Generated results are not guaranteed to preserve every pixel or detail perfectly.
+- Provider policies and safeguards still apply.
+- Do not upload photos without permission.
